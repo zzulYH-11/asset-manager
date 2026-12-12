@@ -27,7 +27,7 @@
 * **Deployment**: Vercel
 
 ### Backend
-* **Framework**: Spring Boot 3.5.11 (Java 17)
+* **Framework**: Spring Boot 3.5.11 (Java 21)
 * **Database Access**: Spring Data JPA / Hibernate
 * **Build Tool**: Gradle
 * **Deployment**: Railway
@@ -71,13 +71,14 @@ project
 로컬 개발 환경을 세팅하고 실행하기 위한 가이드라인입니다. 모노레포 구조이므로 프런트엔드와 백엔드를 각각 독립된 터미널에서 실행해 주세요.
 
 ### Prerequisites
-* Node.js (v18 이상 권장)
-* Java JDK 17
+* Node.js v20.19 이상 (권장: 22 LTS)
+* Java JDK 21
+* MySQL 8 이상 (로컬 포트 `3307`)
 
 ### Environment Variables (.env)
 프런트엔드 폴더(`frontend/`) 루트에 `.env` 파일을 생성하고 다음 변수를 입력합니다.
 ```env
-VITE_API_URL=http://localhost:8080
+VITE_API_URL=http://localhost:8090
 ```
 
 ### 1. Frontend Execution
@@ -88,9 +89,26 @@ npm run dev
 ```
 * 로컬 서버 실행: `http://localhost:5173`
 
-### 2. Backend Execution
+### 2. Database Setup (최초 1회)
+MySQL을 `3307` 포트로 실행한 뒤 DB와 전용 계정을 만듭니다.
+```sql
+CREATE DATABASE asset_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'asset'@'localhost' IDENTIFIED BY '<비밀번호>';
+GRANT ALL PRIVILEGES ON asset_db.* TO 'asset'@'localhost';
+```
+
+### 3. Backend Secrets (최초 1회)
+비밀값은 git에 올라가지 않는 `backend/secrets.properties`에 둡니다.
+```bash
+cd backend
+cp secrets.properties.example secrets.properties
+# DB_PASSWORD, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 값 채우기
+```
+
+### 4. Backend Execution
 ```bash
 cd backend
 ./gradlew bootRun
 ```
-* 로컬 API 서버 실행: `http://localhost:8080`
+* 기본 프로필은 `dev`입니다. 배포 환경에서는 `SPRING_PROFILES_ACTIVE=prod`로 지정합니다.
+* 로컬 API 서버 실행: `http://localhost:8090`

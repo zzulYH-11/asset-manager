@@ -41,7 +41,7 @@
 | Layer | Technology |
 | :--- | :--- |
 | **Frontend** | React (v19) + Vite (v8) / Chart.js / Font Awesome 6 |
-| **Backend** | Spring Boot 3.5.11 (Java 17) |
+| **Backend** | Spring Boot 3.5.11 (Java 21) |
 | **Database** | MySQL |
 | **Deployment** | Vercel (Frontend), Railway (Backend & DB) |
 | **Version Control**| Git + GitHub |
